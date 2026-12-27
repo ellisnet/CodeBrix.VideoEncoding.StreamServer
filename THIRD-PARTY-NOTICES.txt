@@ -1,0 +1,65 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+CodeBrix.VideoEncoding.StreamServer is a live video stream server for .NET
+applications. Its source code was written for this repository in C#. Parts of it
+follow the logic, the setting names, the default values and the control API of
+the project listed below, which is written in Go; no Go source file is included.
+
+Jeremy Ellis and contributors license the CodeBrix.VideoEncoding.StreamServer
+project to you under the terms set forth in the LICENSE file, which is located
+at the root of this repository.
+
+If you have any questions about any third-party code or services referenced
+here, or if you believe that any third-party code has been included in
+CodeBrix.VideoEncoding.StreamServer in error, please open a new issue at:
+https://github.com/ellisnet/CodeBrix.VideoEncoding.StreamServer/issues
+
+================================================================================
+
+1. MediaMTX
+
+   URL:        https://github.com/bluenviron/mediamtx
+   Commit:     44ec56e408e8936bc4de5821bb4f8e156417e240
+   Copyright:  Copyright (c) 2019 aler9
+   License:    MIT
+
+   What follows it, in src/CodeBrix.VideoEncoding.StreamServer/:
+     Settings/   names, values and defaults of the settings file; the list of
+                 settings of features that are not available here
+     Access/     the order in which users, addresses and permissions are checked;
+                 the request to a login service; the permissions claim of a token
+     Paths/      how names, regular expressions and "all_others" are matched;
+                 publishers that replace each other; fetching on demand
+     Control/    addresses, requests and answers of the control API
+
+   Changes: rewritten in C# for .NET; features of other protocols, recording,
+   playback and commands left out; settings, checks and API calls added that the
+   original does not have.
+
+   The license:
+
+   MIT License
+
+   Copyright (c) 2019 aler9
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+================================================================================
+
+END OF THIRD-PARTY SOFTWARE NOTICES AND INFORMATION

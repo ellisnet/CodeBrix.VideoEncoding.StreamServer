@@ -1,0 +1,85 @@
+# Settings of the stream server in this application.
+#
+# When there is no streamserver.yml, the application makes one from this file at
+# its first start, with a password of its own. Edit streamserver.yml then; the
+# application takes changes over while it is running, and only those whom a
+# change concerns are disconnected.
+#
+# Names and meanings are those of MediaMTX's mediamtx.yml. "(addition)" marks
+# what this server has beyond them. Everything left out has its default.
+
+###############################################
+# Who may do what
+
+authMethod: internal
+authInternalUsers:
+
+# Sends streams in, and may use the control API.
+# "pass" can also be a hash: sha256: and the SHA-256 hash in Base64.
+- user: camera
+  pass: "{new-password}"
+  permissions:
+  - action: publish
+  - action: api
+  - action: metrics
+
+# To let everybody watch every stream, whatever its publisher says:
+# - user: any
+#   permissions:
+#   - action: read
+
+# Logins from a provider like Keycloak, Auth0 or Entra ID instead:
+# authMethod: jwt
+# authJWTOpenIDConfiguration: https://login.example.com/realms/video   # (addition)
+# authJWTAudience: video
+# authJWTRequiredClaims:                                               # (addition)
+#   realm_access.roles: [viewer]
+# authJWTDefaultPermissions:                                           # (addition)
+# - action: read
+
+###############################################
+# RTSP: for cameras and applications that publish, and for players
+
+rtspAddress: :8554
+rtpAddress: :8000
+rtcpAddress: :8001
+
+# With a certificate, passwords and pictures are encrypted (rtsps://, port 8322).
+# "strict" leaves only the encrypted port open; "optional" opens both.
+rtspEncryption: "no"
+# rtspServerCert: fullchain.pem
+# rtspServerKey: privkey.pem
+
+###############################################
+# HTTP and HTTPS are the web application's own, see appsettings.json.
+# This is how viewers reach it; {host} is the name that the publisher uses.
+
+publicHTTPAddress: http://{host}:8080/live/{path}                      # (addition)
+
+# The server's name in the addresses that publishers are told for their viewers.
+# publicHost: video.example.com                                        # (addition)
+
+###############################################
+# Limits
+
+maxViewers: 200                                                        # (addition)
+
+# How long viewers stay connected when a stream breaks off.
+holdViewers: 20s                                                       # (addition)
+
+###############################################
+# Paths: the names of the streams
+
+pathDefaults:
+  # The publisher decides who may watch its stream: everybody, or whoever has the
+  # user name and password that it names.
+  publisherSetsAccess: true                                            # (addition)
+
+paths:
+  # Any name is accepted. The publisher chooses it.
+  all_others:
+
+  # A stream that this server fetches from another one, while somebody watches:
+  # yard:
+  #   source: rtsp://user:password@main.example.com:8554/yard
+  #   sourceOnDemand: yes
